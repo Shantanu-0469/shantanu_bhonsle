@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Off the Grid • Interactive portfolio</title><meta name="theme-color" content="#101010">
+<style>
+*{box-sizing:border-box}body{background:#090909;color:#faf8f3;margin:0;font:500 14px system-ui,sans-serif}
+nav{background:#131313;border-bottom:1px solid #343434;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,32px);padding:0 12px;min-height:52px}
+nav a{display:inline-flex;align-items:center;min-height:46px;white-space:nowrap;color:inherit;text-decoration:none}
+nav a:first-child{margin-right:auto}nav a:last-child{margin-left:auto;color:#79d5fb}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+main{display:grid;place-items:center;min-height:calc(100svh - 53px)}
+figure{isolation:isolate;position:relative;margin:0;width:min(100%,1440px,calc((100svh - 53px)*1.6));aspect-ratio:1.6}
+figure.phone{width:min(100%,max(320px,calc((100svh - 53px)*.5)),470px);aspect-ratio:.5}
+img{display:block;width:100%;height:auto}
+figure a{position:absolute;border-radius:5px}
+figure a:hover,figure a:focus-visible{background:#82cfff20;outline:2px solid #72d6ff;outline-offset:-2px}
+@media(max-width:700px){nav{font-size:12px;gap:12px;padding:0 8px}nav a span{display:none}figure:not(.phone){width:100%}figure.phone{width:min(100%,430px)}}
+</style></head><body>
+<nav aria-label="Playback"><a href="index.html#work">← Portfolio</a><a id="index" href="#">Projects</a><a id="mode" href="#">Phone</a><a id="native" target="_blank" rel="noopener noreferrer">Figma<span>&nbsp;original</span> ↗</a></nav>
+<main><h1 style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden">Off the Grid interactive portfolio</h1><figure id="stage" tabindex="-1"></figure></main>
+<script src="master/data.js"></script>
+<script>
+const desktop="1488-2686",phone="2735-2657",stage=document.querySelector('#stage'),small=matchMedia('(max-width:700px)');
+const quick=['2735-2678','2735-2717','2735-2848','2735-2917','2735-2962'],wide=Object.keys(screens).slice(1,6);
+function show(){
+ const key=Object.hasOwn(screens,location.hash.slice(1))?location.hash.slice(1):small.matches?phone:desktop;
+ const [name,w,h,links]=screens[key],mobile=w===390;
+ const menu=document.querySelector('#mode'),root=mobile?phone:desktop;
+ document.title=name+' | Shantanu Bhonsle';
+ document.querySelector('#index').href='#'+root;
+ menu.textContent=mobile?'Desktop':'Phone';
+ menu.href='#'+(mobile?wide[quick.indexOf(key)]||desktop:quick[wide.indexOf(key)]||phone);
+ document.querySelector('#native').href='https://www.figma.com/proto/ggEYs9Gzw12qEQFIbRebVv/pro?node-id='+key+'&starting-point-node-id='+root+'&scaling=scale-down';
+ stage.className=mobile?'phone':'';
+ const img=new Image();img.alt=name;img.src='master/'+key+'.png';img.width=w;img.height=h;
+ stage.replaceChildren(img);
+ for(const [label,x,y,b,c,d] of links){
+  const a=document.createElement('a');a.href=d;a.setAttribute('aria-label',label);
+  Object.assign(a.style,{left:100*x/w+'%',top:100*y/h+'%',width:100*b/w+'%',height:100*c/h+'%'});
+  stage.append(a);
+ }
+ stage.parentNode.scrollLeft=0;window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);small.addEventListener('change',show);show();
+</script></body></html>
