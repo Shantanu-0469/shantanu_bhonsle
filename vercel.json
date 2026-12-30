@@ -1,1 +1,6 @@
-{"framework":null,"installCommand":"","buildCommand":"test -f site/index.html","outputDirectory":"site"}
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "test -f Off_the_Grid_Application_Deployment/index.html",
+  "outputDirectory": "Off_the_Grid_Application_Deployment"
+}
